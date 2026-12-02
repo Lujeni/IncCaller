@@ -4,7 +4,7 @@
 ## Notes: Quick INC / 2 / 3+ / URGENT / SAFE calls for Arathi Basin and Darkspear Islands
 ## Notes-frFR: Annonces rapides INC / 2 / 3+ / URGENT / SAFE pour le Bassin Arathi et les Îles Sombrelance
 ## Author: Lujeni
-## Version: 1.2.0
+## Version: 1.3.0
 ## SavedVariables: IncCallerDB
 ## Category: PvP
 ## Category-frFR: JcJ

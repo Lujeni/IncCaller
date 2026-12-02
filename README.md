@@ -12,7 +12,7 @@
 <p align="center">
   <img alt="WoW Forever" src="https://img.shields.io/badge/WoW-Forever%201.60-c41e3a">
   <img alt="Interface" src="https://img.shields.io/badge/interface-16001-informational">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.2.0-success">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.3.0-success">
   <img alt="Languages" src="https://img.shields.io/badge/calls-EN%20%7C%20FR-blueviolet">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey">
 </p>
@@ -31,11 +31,11 @@ One click posts the call in battleground chat:
 
 | Button | Message sent |
 |---|---|
-| **INC** | `{skull} INC GM {skull}` |
-| **2** | `{skull} INC GM 2 {skull}` |
-| **3+** | `{skull} INC GM 3+ {skull}` |
-| **URGENT** | `{cross}{skull} URGENT GM !!! COME COME {cross}{skull}` |
-| **SAFE** | `{triangle} GM SAFE, all good {triangle}` |
+| **INC** | `[IncCaller] {skull} INC GM {skull}` |
+| **2** | `[IncCaller] {skull} INC GM 2 {skull}` |
+| **3+** | `[IncCaller] {skull} INC GM 3+ {skull}` |
+| **URGENT** | `[IncCaller] {cross}{skull} URGENT GM !!! COME COME {cross}{skull}` |
+| **SAFE** | `[IncCaller] {triangle} GM SAFE, all good {triangle}` |
 
 After your call, the line lights up (orange → red → purple for urgent, green for safe) with a timer, so you remember what you called and when.
 
@@ -79,6 +79,7 @@ World of Warcraft\_forever_\Interface\AddOns\
 | `/inc abbr` | Toggle English abbreviations |
 | `/inc rw` | Post as raid warning (leader / assist only) |
 | `/inc icons` | Toggle raid markers around calls |
+| `/inc tag` | Toggle the `[IncCaller]` prefix |
 | `/inc scale 1.2` | Window size |
 | `/inc lock` | Lock the window |
 | `/inc minimap` | Show / hide the minimap button |
@@ -106,7 +107,7 @@ Core.lua               zone detection, messages, slash commands
 UI.lua                 window, secure buttons, minimap button
 CHANGELOG.md
 .pkgmeta               BigWigs packager config
-.github/workflows/     release to CurseForge + GitHub on tag
+.github/workflows/     CI: builds the zip, releases on tags
 docs/                  avatar, CurseForge description
 ```
 
@@ -120,11 +121,22 @@ Everything lives in `Data.lua`. Add an entry to `ns.BGS` with:
 - `nodes` – up to 5 bases: `key`, `en`, `fr`, optional `abbr`, `words` (used to recognise the base), `iconItem` (an item ID whose icon is shown), `x` / `y`
 - `flag` – optional, adds the flag line
 
-## Releasing
+## Building & releasing
+
+The zip is **never committed**: GitHub Actions builds it with the [BigWigs packager](https://github.com/BigWigsMods/packager), the same setup as *Details! Damage Meter*.
+
+| Event | What CI does |
+|---|---|
+| Push on `main` | Builds the zip, available in the run's **Artifacts** (and uploaded to CurseForge as *alpha* once configured) |
+| Tag `v1.2.1` | Builds the zip, creates a **GitHub Release** with it attached (and uploads to CurseForge as *release*) |
+| Pull request | Builds only, uploads nothing |
+
+To release a new version:
 
 1. Bump `## Version` in `IncCaller.toc` and add a section to `CHANGELOG.md`.
-2. Commit, then tag: `git tag v1.2.1 && git push --tags`.
-3. The **Release** workflow builds the zip and publishes it on GitHub Releases, and on CurseForge once `## X-Curse-Project-ID` is in the `.toc` and the `CF_API_KEY` secret is set.
+2. Commit, then tag and push: `git tag v1.2.1 && git push --tags`.
+
+CurseForge upload needs `## X-Curse-Project-ID: <id>` in `IncCaller.toc` and a repository secret named `CF_API_KEY`.
 
 ## Feedback
 

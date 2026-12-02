@@ -9,6 +9,7 @@ local defaults = {
   lang = "en",         -- langue des annonces : "en" (défaut) ou "fr"
   abbr = true,         -- abréviations anglaises : ST, GM, BS, LM, FARM
   icons = true,        -- {rt8} autour des annonces
+  tag = true,          -- préfixe "[IncCaller]" devant chaque annonce
   raidWarning = false, -- annoncer en /rw (chef ou assistant seulement)
   scale = 1,
   locked = false,
@@ -65,7 +66,8 @@ end
 local ICONS = { inc1 = "{rt8}", inc2 = "{rt8}", inc3 = "{rt8}", urgent = "{rt7}{rt8}", clear = "{rt4}" }
 
 local function decorate(msg, icon)
-  if ns.db.icons and icon then return icon .. " " .. msg .. " " .. icon end
+  if ns.db.icons and icon then msg = icon .. " " .. msg .. " " .. icon end
+  if ns.db.tag then msg = "[IncCaller] " .. msg end
   return msg
 end
 
@@ -195,6 +197,7 @@ SlashCmdList.INCCALLER = function(input)
   elseif cmd == "abbr" then db.abbr = not db.abbr; ns:Safely("labels", function() ns:ApplyBG() end); ns:Print("abbreviations: " .. tostring(db.abbr))
   elseif cmd == "rw" then db.raidWarning = not db.raidWarning; ns:Safely("macros", function() ns:ApplyBG() end); ns:Print("/rw: " .. tostring(db.raidWarning))
   elseif cmd == "icons" then db.icons = not db.icons; ns:Safely("macros", function() ns:ApplyBG() end); ns:Print("icons: " .. tostring(db.icons))
+  elseif cmd == "tag" then db.tag = not db.tag; ns:Safely("macros", function() ns:ApplyBG() end); ns:Print("[IncCaller] tag: " .. tostring(db.tag))
   elseif cmd == "listen" then db.listen = not db.listen; ns:Print("listen: " .. tostring(db.listen))
   elseif cmd == "scale" and tonumber(arg) then db.scale = tonumber(arg); ns:Safely("scale", function() ns:ApplyScale() end)
   elseif cmd == "minimap" then db.minimap.hide = not db.minimap.hide; ns:UpdateMinimapButton()
@@ -204,6 +207,6 @@ SlashCmdList.INCCALLER = function(input)
     if ns.forced then db.hidden = false end
     ns:UpdateZone()
   else
-    ns:Print("/inc | lock | lang en|fr | abbr | rw | icons | listen | scale 1.2 | minimap | reset | test ab|di|off")
+    ns:Print("/inc | lock | lang en|fr | abbr | rw | icons | tag | listen | scale 1.2 | minimap | reset | test ab|di|off")
   end
 end

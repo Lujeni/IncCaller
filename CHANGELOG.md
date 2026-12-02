@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0
+- Calls are now prefixed with `[IncCaller]` (e.g. `[IncCaller] {skull} INC GM 2 {skull}`). Turn it off with `/inc tag`.
+
 ## 1.2.0
 - Calls now use secure buttons (`/i` macro): Blizzard blocks chat messages sent by addons during PvP matches, even through the chat box.
 - New layout: one line per base with INC / 2 / 3+ / URGENT / SAFE always visible.

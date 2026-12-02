@@ -1,0 +1,47 @@
+name: Release AddOn
+
+# Same setup as Details! Damage Meter (BigWigs packager):
+# - every push on main  -> builds the addon zip (downloadable from the run's "Artifacts")
+#                          and, once CF_API_KEY is set, uploads it to CurseForge as an alpha
+# - every tag (v1.2.1)  -> builds the zip, creates a GitHub Release with it attached
+#                          and, once CF_API_KEY is set, uploads it to CurseForge as a release
+#
+# CurseForge upload also needs "## X-Curse-Project-ID: <id>" in IncCaller.toc.
+# The zip is never committed: it only lives in the CI run / the GitHub Release.
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CF_API_KEY: ${{ secrets.CF_API_KEY }}
+  GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # reads history for the changelog / version
+
+      - name: Package
+        uses: BigWigsMods/packager@v2
+        with:
+          # pull requests: build only, never upload anything
+          args: ${{ github.event_name == 'pull_request' && '-d' || '' }}
+
+      - name: Upload zip as build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: IncCaller-${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || github.sha }}
+          path: .release/*.zip
+          if-no-files-found: error

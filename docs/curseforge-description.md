@@ -9,9 +9,9 @@ Stop typing "inc gm 2" while you're being hit. IncCaller gives you one line per 
 One click posts the call in battleground chat:
 
 ```
-{skull} INC GM 2 {skull}
-{cross}{skull} URGENT ST !!! COME COME {cross}{skull}
-{triangle} LM SAFE, all good {triangle}
+[IncCaller] {skull} INC GM 2 {skull}
+[IncCaller] {cross}{skull} URGENT ST !!! COME COME {cross}{skull}
+[IncCaller] {triangle} LM SAFE, all good {triangle}
 ```
 
 ## Features
@@ -40,6 +40,7 @@ Because of this Blizzard rule:
 | `/inc abbr` | Toggle English abbreviations (ST, GM, BS, LM) |
 | `/inc rw` | Post in raid warning (leader / assist only) |
 | `/inc icons` | Toggle raid markers around calls |
+| `/inc tag` | Toggle the `[IncCaller]` prefix |
 | `/inc scale 1.2` | Window size |
 | `/inc lock` | Lock the window |
 | `/inc minimap` | Show / hide the minimap button |
