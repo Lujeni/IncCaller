@@ -1,0 +1,12 @@
+package-as: IncCaller
+
+ignore:
+  - README.md
+  - docs
+  - .github
+  - .gitignore
+  - .gitattributes
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown

@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: IncCaller |cffff4040(Arathi & Darkspear)|r
+## Title-frFR: IncCaller |cffff4040(Arathi & Sombrelance)|r
+## Notes: Quick INC / 2 / 3+ / URGENT / SAFE calls for Arathi Basin and Darkspear Islands
+## Notes-frFR: Annonces rapides INC / 2 / 3+ / URGENT / SAFE pour le Bassin Arathi et les Îles Sombrelance
+## Author: Lujeni
+## Version: 1.2.0
+## SavedVariables: IncCallerDB
+## Category: PvP
+## Category-frFR: JcJ
+## X-License: MIT
+
+Data.lua
+Core.lua
+UI.lua
